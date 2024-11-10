@@ -1,0 +1,54 @@
+import 'dart:developer';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sweet_shop_c/core/api/api_consumer.dart';
+import 'package:sweet_shop_c/core/api/endpoints.dart';
+import 'package:sweet_shop_c/core/errors/exceptions.dart';
+import 'package:sweet_shop_c/features/Signin/model/Signin_model.dart';
+import 'package:sweet_shop_c/features/signin/cubit/signin%20cubit/signin_state.dart';
+
+class SigninCubit extends Cubit<SigninState> {
+  SigninCubit(this.api) : super(SigninInitial());
+
+  ApiConsumer api;
+  GlobalKey<FormState> siginForm = GlobalKey();
+  TextEditingController passController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+
+  String? phoneNumber;
+
+  SigninModel? signinModel;
+
+  signin() async {
+    try {
+      emit(SigninLoading());
+
+      if (siginForm.currentState!.validate()) {
+        siginForm.currentState!.save();
+
+        final body = {
+          ApiKey.password: passController.text,
+          ApiKey.email: emailController.text,
+        };
+
+        Map<String, dynamic> response =
+            await api.post(EndPoints.baseUrl + EndPoints.login, data: body);
+
+        print("response  >>>>>>>>>>>>>>>>>>  $response");
+
+        SharedPreferences sharedPreferences =
+            await SharedPreferences.getInstance();
+
+        sharedPreferences.setString("token", response['token']);
+
+        emit(SigninSuccess());
+      } else {
+        emit(const SigninFailure(errMsg: "Check on fields !!"));
+      }
+    } on ServerDioException catch (e) {
+      log("ABD");
+      emit(SigninFailure(errMsg: e.errorModel.msg));
+    }
+  }
+}
