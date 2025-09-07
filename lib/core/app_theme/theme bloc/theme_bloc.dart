@@ -1,8 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sweet_shop_c/core/app_theme/app_theme.dart';
 import 'package:sweet_shop_c/core/app_theme/cache_theme.dart';
-import 'package:sweet_shop_c/core/app_theme/theme%20bloc/theme_event.dart';
-import 'package:sweet_shop_c/core/app_theme/theme%20bloc/theme_state.dart';
+
+import 'theme_event.dart';
+import 'theme_state.dart';
 
 class ThemeBloc extends Bloc<ThemeEvent, ThemeState> {
   ThemeBloc() : super(ThemeInitial()) {

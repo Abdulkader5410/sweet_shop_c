@@ -1,10 +1,10 @@
-import 'package:bloc/bloc.dart';
+import 'dart:developer';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:sweet_shop_c/core/error/failure.dart';
 import 'package:sweet_shop_c/core/strings/failure.dart';
 import 'package:sweet_shop_c/features/category/domain/usecase/get_top_prod_usecase.dart';
 import 'package:sweet_shop_c/features/product/domain/entity/prod_res_entity.dart';
-
 part 'top_prod_event.dart';
 part 'top_prod_state.dart';
 
@@ -21,7 +21,7 @@ class TopProdBloc extends Bloc<TopProdEvent, TopProdState> {
           print("FFFFFFFFF      $failure ");
           emit(ErrorTopProdState(errMsg: _mapFailureType(failure)));
         }, (topProds) {
-          print("CCCCCCCCCCC      $topProds ");
+          log("PRODS   >>>>>>   $topProds ");
 
           emit(LoadedTopProdState(topProds: topProds));
         });

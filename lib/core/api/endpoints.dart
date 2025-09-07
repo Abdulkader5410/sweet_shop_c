@@ -1,7 +1,9 @@
 class EndPoints {
   //base url
-  static String baseUrl = "http://192.168.153.31:7000/api/v1.0.0/";
-                                
+
+  // static String deviceIp = "192.168.232.31";
+  static String baseUrl = "https://sweet-shop-main.vercel.app/api/v1.0.0/";
+
   //user endpoint
   static String signup = "users/signup";
   static String login = "users/login";
@@ -19,12 +21,23 @@ class EndPoints {
   static String categories = "categuries/";
   static String category = "categurie";
 
-
   //products endpoint
   static String products = "products";
 
   static String carts = "carts/";
   static String user = "user/";
+  static String order = "orders/";
+
+  //order endpoint
+  static String orders = "orders/";
+  static String myAllOrder = "orders/me";
+
+  //review product
+  static String review = "reviews/product/";
+
+  //locations
+  static String location = "locations/";
+
   static String addUser = "${EndPoints.users}add";
   // static String addCart = "${EndPoints.cart}add";
   static String updateCart = "${EndPoints.carts}/";
@@ -56,4 +69,7 @@ class ApiKey {
   static String lastName = "lastName";
   static String gender = "gender";
   static String price = "price";
+  static String review = "review";
+  static String rating = "rating";
+  static String product = "product";
 }

@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'package:dartz/dartz.dart';
-import 'package:dio/dio.dart';
 import 'package:sweet_shop_c/core/api/dio_consumer.dart';
 import 'package:sweet_shop_c/core/api/endpoints.dart';
 import 'package:sweet_shop_c/core/exception/server_exception.dart';
@@ -58,9 +55,12 @@ class CategRemoteDataSourceImpl implements CategRemoteDataSource {
     try {
       print("Enter try");
       final response = await dio.get(EndPoints.baseUrl + EndPoints.products,
-          queryParms: {'ratingsAverage[gte]': 4, 'ratingsAverage[lte]': 5});
+          queryParms: {'ratingsAverage[gte]': 4});
+
+      print("RESPONSE TOP PRODS  ::  $response");
 
       ProdResModel products = ProdResModel.fromjson(response);
+      print("TOP ProdResModel  ::  $products");
 
       return Future.value(products);
     } on ServerException catch (e) {

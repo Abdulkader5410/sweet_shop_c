@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable
+
 part of 'prod_bloc.dart';
 
 sealed class ProEvent extends Equatable {

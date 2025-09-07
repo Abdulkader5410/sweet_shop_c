@@ -23,6 +23,8 @@ final class CartLoaded extends CartState {
   List<Object> get props => [cart!];
 }
 
+
+
 final class CartFailure extends CartState {
   final String errMsg;
 

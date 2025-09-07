@@ -1,14 +1,12 @@
 import 'dart:developer';
-import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:jwt_decoder/jwt_decoder.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sweet_shop_c/core/api/api_consumer.dart';
 import 'package:sweet_shop_c/core/api/endpoints.dart';
 import 'package:sweet_shop_c/core/errors/exceptions.dart';
 import 'package:sweet_shop_c/features/signup/cubit/signup%20cubit/signup_state.dart';
 import 'package:sweet_shop_c/features/signup/model/signup_model.dart';
+import 'package:sweet_shop_c/main.dart';
 
 class SignupCubit extends Cubit<SignupState> {
   SignupCubit(this.api) : super(SignupInitial());
@@ -53,13 +51,12 @@ class SignupCubit extends Cubit<SignupState> {
 
         print("TOKEN  :::  ${response['token']}");
 
-        SharedPreferences sharedPreferences =
-            await SharedPreferences.getInstance();
-
         sharedPreferences.setString("token", response['token']);
-        // sharedPreferences.setString("name", response['name']);
+        sharedPreferences.setString("currentUser", response['user']['_id']);
+        sharedPreferences.setString("name", response['user']['name']);
 
-        // sharedPreferences.setString("refresh_token", response['refresh_token']);
+        print(
+            "CURRENT USER IS >>>>>>>>>>>>>>>>>>  ${sharedPreferences.getString("currentUser")} ");
 
         emit(SignupSuccess());
       } else {

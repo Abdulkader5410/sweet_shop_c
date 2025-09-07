@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:sweet_shop_c/core/api/endpoints.dart';
 import 'package:sweet_shop_c/features/signup/entity/signup_entity.dart';
 

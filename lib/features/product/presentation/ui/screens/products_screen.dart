@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:sweet_shop_c/core/app_theme/app_theme.dart';
@@ -40,7 +41,7 @@ class _CategoryPageState extends State<ProductsPage> {
 
   Future<void> isConnected() async {
     Networkinfo networkinfo =
-        NetworkinfoImpl(netCheck: InternetConnectionChecker());
+        NetworkinfoImpl(netCheck: InternetConnectionChecker.createInstance());
     if (await networkinfo.isConnected == true) {
       isCon = true;
     } else {
@@ -66,71 +67,69 @@ class _CategoryPageState extends State<ProductsPage> {
         appBar: AppBar(
           scrolledUnderElevation: 0,
           automaticallyImplyLeading: true,
-          backgroundColor: lightColor,
+          backgroundColor: Theme.of(context).brightness == Brightness.dark
+              ? darkPrimaryColor
+              : lightColor,
           title: Text(
             n,
             style: Theme.of(context).textTheme.displayLarge,
           ),
         ),
         body: Container(
+          margin: EdgeInsets.all(32),
           child: BlocBuilder<ProdBloc, ProdState>(builder: (context, state) {
             if (state is LoadedAllProdState) {
-              return Container(
-                child: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    const SizedBox(
-                      height: 12,
+              return Column(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: ListView.builder(
+                      scrollDirection: Axis.vertical,
+                      shrinkWrap: true,
+                      itemCount: state.prod.results!,
+                      itemBuilder: (context, index) {
+                        return GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                                context,
+                                PageRouteBuilder(
+                                  pageBuilder: (context, animation,
+                                          secondaryAnimation) =>
+                                      DetailsPage(
+                                    image: state.prod.doc![index].image,
+                                    idProd: state.prod.doc![index].id!,
+                                    idOfCateg: i,
+                                    introAnimation: animation,
+                                    rating:
+                                        state.prod.doc![index].ratingsAverage,
+                                  ),
+                                ));
+                          },
+                          child: prodWidget(
+                            image: state.prod.doc![index].image!,
+                            name:
+                                localization.currentLocale!.languageCode == 'ar'
+                                    ? state.prod.doc![index].name['ar']!
+                                    : state.prod.doc![index].name['en'],
+                          ),
+                        );
+                      },
                     ),
-                    Expanded(
-                      child: ListView.builder(
-                        scrollDirection: Axis.vertical,
-                        shrinkWrap: true,
-                        itemCount: state.prod.results!,
-                        itemBuilder: (context, index) {
-                          return GestureDetector(
-                            onTap: () {
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => ProdDetailsPage(
-                                      idProd: state.prod.doc![index].id!,
-                                      idOfCateg: i,
-                                      nameOfCateg: n,
-                                    ),
-                                  ));
-                            },
-                            child: prodWidget(
-                              image: state.prod.doc![index].image!,
-                              name: localization.currentLocale!.languageCode ==
-                                      'ar'
-                                  ? state.prod.doc![index].name['ar']!
-                                  : state.prod.doc![index].name['en'],
-                              price: state.prod.doc![index].price['en'],
-                              isCon: isCon,
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 16,
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               );
             } else if (state is LoadingProdState) {
               return const Center(
                   child: CircularProgressIndicator(
                 strokeWidth: 1,
-                color: darkColor,
+                color: darkPrimaryColor,
               ));
             } else if (state is ErrorProdState) {
               return Text(state.errMsg);
             } else {
               return const CircularProgressIndicator(
-                color: darkColor,
+                color: darkPrimaryColor,
                 strokeWidth: 1,
               );
             }

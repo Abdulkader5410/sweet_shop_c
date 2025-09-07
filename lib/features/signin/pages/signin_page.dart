@@ -8,6 +8,7 @@ import 'package:sweet_shop_c/core/utilities/snakBar.dart';
 import 'package:sweet_shop_c/features/home/page/home_page.dart';
 import 'package:sweet_shop_c/features/signin/cubit/signin%20cubit/signin_cubit.dart';
 import 'package:sweet_shop_c/features/signin/cubit/signin%20cubit/signin_state.dart';
+import 'package:sweet_shop_c/features/signup/pages/signup_page.dart';
 import 'package:sweet_shop_c/main.dart';
 
 class SigninPage extends StatefulWidget {
@@ -23,9 +24,7 @@ class _SigninPageState extends State<SigninPage> {
 
   //this variables to animte title
   String _displayText = "";
-  String text = localization.currentLocale!.languageCode.toString() == 'ar'
-      ? AppLocale.ar['titleSignin']
-      : AppLocale.en['titleSignin'];
+  String text = AppLocale.get(AppLocale.titleSignin);
   Timer? _timer;
 
   @override
@@ -38,6 +37,9 @@ class _SigninPageState extends State<SigninPage> {
   @override
   void dispose() {
     _timer!.cancel();
+
+    context.read<SigninCubit>().emailController.dispose();
+    context.read<SigninCubit>().passController.dispose();
 
     super.dispose();
   }
@@ -87,23 +89,14 @@ class _SigninPageState extends State<SigninPage> {
           toolbarHeight: 50,
           backgroundColor: Colors.transparent,
           automaticallyImplyLeading: false,
-          leading: IconButton(
-              onPressed: () {
-                localization.translate('ar');
-              },
-              icon: const Icon(Icons.arrow_back_rounded)),
         ),
         body: BlocConsumer<SigninCubit, SigninState>(
           listener: (context, state) {
             if (state is SigninSuccess) {
               ShowSnakBar().MessageSnakBar(
                 context: context,
-                message:
-                    localization.currentLocale!.languageCode.toString() == 'ar'
-                        ? AppLocale.ar['signinSuccess']
-                        : AppLocale.en['signniSuccess'],
+                message: AppLocale.get(AppLocale.signinSuccess),
               );
-
               Future.delayed(const Duration(milliseconds: 700), () {
                 if (mounted) {
                   Navigator.pushReplacement(
@@ -141,12 +134,7 @@ class _SigninPageState extends State<SigninPage> {
                       children: [
                         SizedBox(
                           width: MediaQuery.sizeOf(context).width / 1.6,
-                          child: Text(
-                              localization.currentLocale!.languageCode
-                                          .toString() ==
-                                      'ar'
-                                  ? AppLocale.ar['subTitleSignin']
-                                  : AppLocale.en['subTitleSignin'],
+                          child: Text(AppLocale.get(AppLocale.subTitleSignin),
                               textAlign: TextAlign.center,
                               style: Theme.of(context)
                                   .textTheme
@@ -172,23 +160,16 @@ class _SigninPageState extends State<SigninPage> {
                                         onSaved: (value) {},
                                         validator: (value) {
                                           if (value == null || value.isEmpty) {
-                                            return localization.currentLocale!
-                                                        .languageCode
-                                                        .toString() ==
-                                                    'ar'
-                                                ? AppLocale.ar['waringEmail']
-                                                : AppLocale.en['waringEmail'];
+                                            return AppLocale.get(
+                                                AppLocale.waringEmail);
                                           } else if (!emailRegExp
                                               .hasMatch(value)) {
-                                            return localization.currentLocale!
-                                                        .languageCode
-                                                        .toString() ==
-                                                    'ar'
-                                                ? AppLocale.ar['notTrueEmail']
-                                                : AppLocale.en['notTrueEmail'];
+                                            return AppLocale.get(
+                                                AppLocale.notTrueEmail);
                                           }
                                           return null;
                                         },
+                                        keyboardType: TextInputType.text,
                                         textDirection: TextDirection.rtl,
                                         controller: context
                                             .read<SigninCubit>()
@@ -197,12 +178,8 @@ class _SigninPageState extends State<SigninPage> {
                                         textAlignVertical:
                                             TextAlignVertical.center,
                                         decoration: InputDecoration(
-                                          hintText: localization.currentLocale!
-                                                      .languageCode
-                                                      .toString() ==
-                                                  'ar'
-                                              ? AppLocale.ar['email']
-                                              : AppLocale.en['email'],
+                                          hintText:
+                                              AppLocale.get(AppLocale.email),
                                           hintStyle: Theme.of(context)
                                               .textTheme
                                               .displayMedium!
@@ -232,14 +209,8 @@ class _SigninPageState extends State<SigninPage> {
                                             onSaved: (val) {},
                                             validator: (value) {
                                               if (value!.length < 8) {
-                                                return localization
-                                                            .currentLocale!
-                                                            .languageCode
-                                                            .toString() ==
-                                                        'ar'
-                                                    ? AppLocale.ar['waringPass']
-                                                    : AppLocale
-                                                        .en['waringPass'];
+                                                return AppLocale.get(
+                                                    AppLocale.waringPass);
                                               }
                                               return null;
                                             },
@@ -250,7 +221,6 @@ class _SigninPageState extends State<SigninPage> {
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .displayMedium,
-                                            cursorColor: primaryColor,
                                             cursorHeight: 25,
                                             textAlignVertical:
                                                 TextAlignVertical.center,
@@ -262,12 +232,8 @@ class _SigninPageState extends State<SigninPage> {
                                                   .copyWith(
                                                     color: Colors.red.shade700,
                                                   ),
-                                              hintText: localization
-                                                          .currentLocale!
-                                                          .languageCode ==
-                                                      'ar'
-                                                  ? AppLocale.ar['password']
-                                                  : AppLocale.en['password'],
+                                              hintText: AppLocale.get(
+                                                  AppLocale.password),
                                               hintStyle: Theme.of(context)
                                                   .textTheme
                                                   .displayMedium!
@@ -297,29 +263,6 @@ class _SigninPageState extends State<SigninPage> {
                                           ));
                                     },
                                   ),
-                                  const SizedBox(
-                                    height: 10,
-                                  ),
-                                  Align(
-                                      alignment: localization.currentLocale
-                                                  .toString() ==
-                                              'ar'
-                                          ? Alignment.centerRight
-                                          : Alignment.centerLeft,
-                                      child: Text(
-                                        localization.currentLocale!
-                                                    .languageCode ==
-                                                'ar'
-                                            ? AppLocale.ar['forgotPass']
-                                            : AppLocale.en['forgotPass'],
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall!
-                                            .copyWith(
-                                                color: greyColor,
-                                                decoration:
-                                                    TextDecoration.underline),
-                                      ))
                                 ],
                               ),
                             )),
@@ -353,10 +296,7 @@ class _SigninPageState extends State<SigninPage> {
                                     );
                                   }
                                   return Text(
-                                    localization.currentLocale!.languageCode ==
-                                            'ar'
-                                        ? AppLocale.ar['signin']
-                                        : AppLocale.en['signin'],
+                                    AppLocale.get(AppLocale.signin),
                                     style: Theme.of(context)
                                         .textTheme
                                         .displayLarge!
@@ -367,73 +307,34 @@ class _SigninPageState extends State<SigninPage> {
                             )),
 
                         const SizedBox(
-                          height: 10,
-                        ),
-                        Text(
-                            localization.currentLocale!.languageCode == 'ar'
-                                ? "________  ${AppLocale.ar['or']}  ________"
-                                : "________  ${AppLocale.en['or']}  ________",
-                            style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
-                                color: greyColor)),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                                padding: const EdgeInsets.all(2),
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                    border: Border.all(color: lightColor),
-                                    borderRadius: BorderRadius.circular(24)),
-                                child: Image.asset(
-                                    width: 30, "assets/images/img_face.png")),
-                            const SizedBox(
-                              width: 50,
-                            ),
-                            Container(
-                                padding: const EdgeInsets.all(2),
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                    border: Border.all(color: lightColor),
-                                    borderRadius: BorderRadius.circular(24)),
-                                child: Image.asset(
-                                    width: 30, "assets/images/img_go.png")),
-                          ],
-                        ),
-                        const SizedBox(
                           height: 20,
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              localization.currentLocale!.languageCode == 'ar'
-                                  ? AppLocale.ar['notHaveAccount']
-                                  : AppLocale.en['notHaveAccount'],
+                              AppLocale.get(AppLocale.notHaveAccount),
                               style: Theme.of(context)
                                   .textTheme
                                   .displayMedium!
                                   .copyWith(color: greyColor),
                             ),
                             GestureDetector(
-                              onTap: () {},
+                              onTap: () {
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => SignupPage(),
+                                    ));
+                              },
                               child: Text(
-                                localization.currentLocale!.languageCode == 'ar'
-                                    ? AppLocale.ar['signup']
-                                    : AppLocale.en['signup'],
+                                AppLocale.get(AppLocale.signup),
                                 style: Theme.of(context)
                                     .textTheme
                                     .displayMedium!
                                     .copyWith(
-                                        color: primaryColor,
-                                        decoration: TextDecoration.underline,
-                                        decorationColor: primaryColor),
+                                      decoration: TextDecoration.underline,
+                                    ),
                               ),
                             ),
                           ],

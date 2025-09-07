@@ -53,6 +53,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   bool isReadOnly = true;
+  bool isDarkTheme = true;
 
   Future<void> checkPermission() async {
     Map<Permission, PermissionStatus> statuses = await [
@@ -81,13 +82,15 @@ class _ProfilePageState extends State<ProfilePage> {
 
       print("pickedImage ${pickedImage!.path}");
     } catch (ex) {
-      ShowSnakBar()
-          .ErrorSnakBar(context: context, message: "لم يتم اختيار صورة");
+      ShowSnakBar().ErrorSnakBar(
+          context: context, message: AppLocale.get(AppLocale.notSelectPhoto));
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    isDarkTheme = Theme.of(context).brightness == Brightness.dark;
+
     return Directionality(
       textDirection: localization.currentLocale!.languageCode == 'ar'
           ? TextDirection.rtl
@@ -97,10 +100,7 @@ class _ProfilePageState extends State<ProfilePage> {
           scrolledUnderElevation: 0,
           toolbarHeight: 50,
           automaticallyImplyLeading: false,
-          title: Text(
-              localization.currentLocale!.languageCode == 'ar'
-                  ? AppLocale.ar['profile']
-                  : AppLocale.en['profile'],
+          title: Text(AppLocale.get(AppLocale.profile),
               style: Theme.of(context).textTheme.titleMedium),
           actions: [
             IconButton(
@@ -130,7 +130,7 @@ class _ProfilePageState extends State<ProfilePage> {
             if (state is ProfileLoading) {
               return const Center(
                 child: CircularProgressIndicator(
-                  color: darkColor,
+                  color: darkPrimaryColor,
                   strokeWidth: 1,
                 ),
               );
@@ -188,8 +188,8 @@ class _ProfilePageState extends State<ProfilePage> {
                                         icon: Icon(
                                           Icons.edit,
                                           color: isReadOnly
-                                              ? lightColor
-                                              : darkColor,
+                                              ? greyColor
+                                              : darkPrimaryColor,
                                         )),
                                   ),
                                 ),
@@ -202,14 +202,13 @@ class _ProfilePageState extends State<ProfilePage> {
                           Container(
                               height: 80,
                               decoration: BoxDecoration(
-                                  color: darkPrimaryColor,
+                                  color: isDarkTheme
+                                      ? darkPrimaryColor
+                                      : lightPrimaryColor,
                                   borderRadius: BorderRadius.circular(12)),
                               child: ListTile(
                                 title: Text(
-                                  localization.currentLocale!.languageCode ==
-                                          'ar'
-                                      ? AppLocale.ar['name']
-                                      : AppLocale.en['name'],
+                                  AppLocale.get(AppLocale.name),
                                   style:
                                       Theme.of(context).textTheme.displayLarge,
                                 ),
@@ -225,11 +224,8 @@ class _ProfilePageState extends State<ProfilePage> {
                                         onSaved: (val) {},
                                         validator: (value) {
                                           if (value!.length < 3) {
-                                            return localization.currentLocale!
-                                                        .languageCode ==
-                                                    'ar'
-                                                ? AppLocale.ar['waringName']
-                                                : AppLocale.en['waringName'];
+                                            return AppLocale.get(
+                                                AppLocale.waringName);
                                           }
                                           return null;
                                         },
@@ -241,19 +237,21 @@ class _ProfilePageState extends State<ProfilePage> {
                                             .textTheme
                                             .displaySmall,
                                         decoration: InputDecoration(
-                                            hintStyle: TextStyle(
-                                                color: isReadOnly
-                                                    ? lightColor
-                                                    : greyColor,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w400),
+                                            hintStyle: Theme.of(context)
+                                                .textTheme
+                                                .displayMedium!
+                                                .copyWith(
+                                                  color: isReadOnly
+                                                      ? greyColor
+                                                      : darkPrimaryColor,
+                                                ),
                                             hintText:
                                                 state.profileModel.doc.name),
                                       ),
                                     ),
                                   ),
                                 ),
-                                leading: const SizedBox(
+                                leading: SizedBox(
                                   width: 50,
                                   child: Row(
                                     mainAxisAlignment:
@@ -263,10 +261,10 @@ class _ProfilePageState extends State<ProfilePage> {
                                         Icons.person_outline,
                                         color: primaryColor,
                                       ),
-                                      VerticalDivider(
-                                        thickness: 1,
-                                        color: darkColor,
-                                      )
+                                      Container(
+                                          width: 2,
+                                          height: 100,
+                                          color: darkPrimaryColor)
                                     ],
                                   ),
                                 ),
@@ -277,10 +275,12 @@ class _ProfilePageState extends State<ProfilePage> {
                           Container(
                               height: 80,
                               decoration: BoxDecoration(
-                                  color: darkPrimaryColor,
+                                  color: isDarkTheme
+                                      ? darkPrimaryColor
+                                      : lightPrimaryColor,
                                   borderRadius: BorderRadius.circular(12)),
                               child: ListTile(
-                                leading: const SizedBox(
+                                leading: SizedBox(
                                   width: 50,
                                   child: Row(
                                     mainAxisAlignment:
@@ -290,18 +290,15 @@ class _ProfilePageState extends State<ProfilePage> {
                                         Icons.email_outlined,
                                         color: primaryColor,
                                       ),
-                                      VerticalDivider(
-                                        thickness: 1,
-                                        color: darkColor,
-                                      )
+                                      Container(
+                                          width: 2,
+                                          height: 100,
+                                          color: darkPrimaryColor)
                                     ],
                                   ),
                                 ),
                                 title: Text(
-                                  localization.currentLocale!.languageCode ==
-                                          'ar'
-                                      ? AppLocale.ar['email']
-                                      : AppLocale.en['email'],
+                                  AppLocale.get(AppLocale.email),
                                   style:
                                       Theme.of(context).textTheme.displayLarge,
                                 ),
@@ -310,7 +307,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                   child: Padding(
                                     padding: const EdgeInsets.only(top: 4),
                                     child: SizedBox(
-                                      height: 30,
+                                      height: 40,
                                       child: TextFormField(
                                         style: Theme.of(context)
                                             .textTheme
@@ -318,18 +315,12 @@ class _ProfilePageState extends State<ProfilePage> {
                                         onSaved: (value) {},
                                         validator: (value) {
                                           if (value == null || value.isEmpty) {
-                                            return localization.currentLocale!
-                                                        .languageCode ==
-                                                    'ar'
-                                                ? AppLocale.ar['waringEmail']
-                                                : AppLocale.en['waringEmail'];
+                                            return AppLocale.get(
+                                                AppLocale.waringEmail);
                                           } else if (!emailRegExp
                                               .hasMatch(value)) {
-                                            return localization.currentLocale!
-                                                        .languageCode ==
-                                                    'ar'
-                                                ? AppLocale.ar['notTrueEmail']
-                                                : AppLocale.en['notTrueEmail'];
+                                            return AppLocale.get(
+                                                AppLocale.notTrueEmail);
                                           }
                                           return null;
                                         },
@@ -340,12 +331,14 @@ class _ProfilePageState extends State<ProfilePage> {
                                         textAlignVertical:
                                             TextAlignVertical.bottom,
                                         decoration: InputDecoration(
-                                            hintStyle: TextStyle(
-                                                color: isReadOnly
-                                                    ? lightColor
-                                                    : greyColor,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w400),
+                                            hintStyle: Theme.of(context)
+                                                .textTheme
+                                                .displayMedium!
+                                                .copyWith(
+                                                  color: isReadOnly
+                                                      ? greyColor
+                                                      : darkPrimaryColor,
+                                                ),
                                             hintText:
                                                 state.profileModel.doc.email),
                                       ),
@@ -359,10 +352,12 @@ class _ProfilePageState extends State<ProfilePage> {
                           Container(
                               height: 80,
                               decoration: BoxDecoration(
-                                  color: darkPrimaryColor,
+                                  color: isDarkTheme
+                                      ? darkPrimaryColor
+                                      : lightPrimaryColor,
                                   borderRadius: BorderRadius.circular(12)),
                               child: ListTile(
-                                leading: const SizedBox(
+                                leading: SizedBox(
                                   width: 50,
                                   child: Row(
                                     mainAxisAlignment:
@@ -372,18 +367,15 @@ class _ProfilePageState extends State<ProfilePage> {
                                         Icons.phone_outlined,
                                         color: primaryColor,
                                       ),
-                                      VerticalDivider(
-                                        thickness: 1,
-                                        color: darkColor,
-                                      )
+                                      Container(
+                                          width: 2,
+                                          height: 100,
+                                          color: darkPrimaryColor)
                                     ],
                                   ),
                                 ),
                                 title: Text(
-                                  localization.currentLocale!.languageCode ==
-                                          'ar'
-                                      ? AppLocale.ar['phone']
-                                      : AppLocale.en['phone'],
+                                  AppLocale.get(AppLocale.phone),
                                   style:
                                       Theme.of(context).textTheme.displayLarge,
                                 ),
@@ -392,11 +384,11 @@ class _ProfilePageState extends State<ProfilePage> {
                                   child: Padding(
                                     padding: const EdgeInsets.only(top: 4),
                                     child: SizedBox(
-                                      height: 30,
+                                      height: 40,
                                       child: TextFormField(
                                         style: Theme.of(context)
                                             .textTheme
-                                            .displaySmall,
+                                            .displayMedium,
                                         controller: context
                                             .read<ProfileCubit>()
                                             .phoneCon,
@@ -404,12 +396,14 @@ class _ProfilePageState extends State<ProfilePage> {
                                         textAlignVertical:
                                             TextAlignVertical.bottom,
                                         decoration: InputDecoration(
-                                            hintStyle: TextStyle(
-                                                color: isReadOnly
-                                                    ? lightColor
-                                                    : greyColor,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w400),
+                                            hintStyle: Theme.of(context)
+                                                .textTheme
+                                                .displayMedium!
+                                                .copyWith(
+                                                  color: isReadOnly
+                                                      ? greyColor
+                                                      : darkPrimaryColor,
+                                                ),
                                             hintText:
                                                 state.profileModel.doc.phone),
                                       ),
@@ -420,122 +414,6 @@ class _ProfilePageState extends State<ProfilePage> {
                           const SizedBox(
                             height: 50,
                           ),
-                          // Container(
-                          //   decoration: BoxDecoration(
-                          //       color: darkColor.withOpacity(0.1),
-                          //       borderRadius: BorderRadius.circular(12)),
-                          //   child: ExpansionTile(
-                          //     childrenPadding:
-                          //         const EdgeInsets.symmetric(horizontal: 10),
-                          //     iconColor: primaryColor,
-                          //     shape: InputBorder.none,
-                          //     backgroundColor: Colors.transparent,
-                          //     title: Row(
-                          //       mainAxisAlignment: MainAxisAlignment.start,
-                          //       children: [
-                          //         const Icon(
-                          //           Icons.password_outlined,
-                          //           color: primaryColor,
-                          //
-                          //         ),
-                          //         const SizedBox(
-                          //           width: 10,
-                          //         ),
-                          //         Container(
-                          //           color: darkColor,
-                          //           width: 1,
-                          //           height: 55,
-                          //         ),
-                          //         const SizedBox(
-                          //           width: 20,
-                          //         ),
-                          //         Text(
-                          //           "Password",
-                          //           style:
-                          //               Theme.of(context).textTheme.displayLarge,
-                          //         ),
-                          //       ],
-                          //     ),
-                          //     children: [
-                          //       Row(
-                          //         mainAxisAlignment:
-                          //             MainAxisAlignment.spaceAround,
-                          //         children: [
-                          //           Text(
-                          //             "Current Password",
-                          //             style: Theme.of(context)
-                          //                 .textTheme
-                          //                 .displayMedium,
-                          //           ),
-                          //           const SizedBox(
-                          //             width: 20,
-                          //           ),
-                          //           Expanded(
-                          //             child: TextFormField(
-                          //               controller: context
-                          //                   .read<ProfileCubit>()
-                          //                   .currPassCon,
-                          //               style: Theme.of(context)
-                          //                   .textTheme
-                          //                   .displayMedium,
-                          //               readOnly: isReadOnly,
-                          //               decoration: InputDecoration(
-                          //                   border: InputBorder.none,
-                          //                   hintStyle: TextStyle(
-                          //                       color: isReadOnly
-                          //                           ? greyColor
-                          //                           : darkColor,
-                          //                       fontSize: 16,
-                          //                       fontWeight: FontWeight.w400),
-                          //                   hintText: "********"),
-                          //             ),
-                          //           ),
-                          //         ],
-                          //       ),
-                          //       const Divider(
-                          //         color: darkColor,
-                          //       ),
-                          //       Row(
-                          //         mainAxisAlignment:
-                          //             MainAxisAlignment.spaceAround,
-                          //         children: [
-                          //           Text(
-                          //             "New Password",
-                          //             style: Theme.of(context)
-                          //                 .textTheme
-                          //                 .displayMedium,
-                          //           ),
-                          //           const SizedBox(
-                          //             width: 20,
-                          //           ),
-                          //           Expanded(
-                          //             child: TextFormField(
-                          //               controller: context
-                          //                   .read<ProfileCubit>()
-                          //                   .newPassCon,
-                          //               style: Theme.of(context)
-                          //                   .textTheme
-                          //                   .displayMedium,
-                          //               readOnly: isReadOnly,
-                          //               decoration: InputDecoration(
-                          //                   border: InputBorder.none,
-                          //                   hintStyle: TextStyle(
-                          //                       color: isReadOnly
-                          //                           ? greyColor
-                          //                           : darkColor,
-                          //                       fontSize: 16,
-                          //                       fontWeight: FontWeight.w400),
-                          //                   hintText: "*********"),
-                          //             ),
-                          //           ),
-                          //         ],
-                          //       ),
-                          //     ],
-                          //   ),
-                          // ),
-                          // const SizedBox(
-                          //   height: 50,
-                          // ),
                           isReadOnly
                               ? const SizedBox()
                               : AnimatedOpacity(
@@ -576,11 +454,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                           // }
                                         },
                                         child: Text(
-                                          localization.currentLocale!
-                                                      .languageCode ==
-                                                  'ar'
-                                              ? AppLocale.ar['save']
-                                              : AppLocale.en['save'],
+                                          AppLocale.get(AppLocale.save),
                                           style: Theme.of(context)
                                               .textTheme
                                               .displayLarge!
@@ -619,14 +493,11 @@ class _ProfilePageState extends State<ProfilePage> {
                           Container(
                               height: 70,
                               decoration: BoxDecoration(
-                                  color: darkColor.withOpacity(0.1),
+                                  color: darkPrimaryColor.withOpacity(0.1),
                                   borderRadius: BorderRadius.circular(12)),
                               child: ListTile(
                                 title: Text(
-                                  localization.currentLocale!.languageCode ==
-                                          'ar'
-                                      ? AppLocale.ar['name']
-                                      : AppLocale.en['name'],
+                                  AppLocale.get(AppLocale.name),
                                   style:
                                       Theme.of(context).textTheme.displayLarge,
                                 ),
@@ -640,11 +511,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                         onSaved: (val) {},
                                         validator: (value) {
                                           if (value!.length < 3) {
-                                            return localization.currentLocale!
-                                                        .languageCode ==
-                                                    'ar'
-                                                ? AppLocale.ar['waringName']
-                                                : AppLocale.en['waringName'];
+                                            AppLocale.get(AppLocale.waringName);
                                           }
                                           return null;
                                         },
@@ -654,19 +521,21 @@ class _ProfilePageState extends State<ProfilePage> {
                                         readOnly: isReadOnly,
                                         decoration: InputDecoration(
                                             border: InputBorder.none,
-                                            hintStyle: TextStyle(
-                                                color: isReadOnly
-                                                    ? lightColor
-                                                    : greyColor,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w400),
+                                            hintStyle: Theme.of(context)
+                                                .textTheme
+                                                .displayMedium!
+                                                .copyWith(
+                                                  color: isReadOnly
+                                                      ? greyColor
+                                                      : darkPrimaryColor,
+                                                ),
                                             hintText: state
                                                 .proResModel.data.pro.name),
                                       ),
                                     ),
                                   ),
                                 ),
-                                leading: const SizedBox(
+                                leading: SizedBox(
                                   width: 50,
                                   child: Row(
                                     mainAxisAlignment:
@@ -674,12 +543,12 @@ class _ProfilePageState extends State<ProfilePage> {
                                     children: [
                                       Icon(
                                         Icons.person_outline,
-                                        color: primaryColor,
                                         size: 25,
                                       ),
-                                      VerticalDivider(
-                                        thickness: 1,
-                                        color: darkColor,
+                                      Container(
+                                        width: 2,
+                                        height: 100,
+                                        color: darkPrimaryColor,
                                       )
                                     ],
                                   ),
@@ -690,10 +559,10 @@ class _ProfilePageState extends State<ProfilePage> {
                           ),
                           Container(
                               decoration: BoxDecoration(
-                                  color: darkColor.withOpacity(0.1),
+                                  color: darkPrimaryColor.withOpacity(0.1),
                                   borderRadius: BorderRadius.circular(12)),
                               child: ListTile(
-                                leading: const SizedBox(
+                                leading: SizedBox(
                                   width: 50,
                                   child: Row(
                                     mainAxisAlignment:
@@ -704,18 +573,15 @@ class _ProfilePageState extends State<ProfilePage> {
                                         color: primaryColor,
                                         size: 25,
                                       ),
-                                      VerticalDivider(
-                                        thickness: 1,
-                                        color: darkColor,
-                                      )
+                                      Container(
+                                          width: 2,
+                                          height: 100,
+                                          color: darkPrimaryColor)
                                     ],
                                   ),
                                 ),
                                 title: Text(
-                                  localization.currentLocale!.languageCode ==
-                                          'ar'
-                                      ? AppLocale.ar['email']
-                                      : AppLocale.en['email'],
+                                  AppLocale.get(AppLocale.email),
                                   style:
                                       Theme.of(context).textTheme.displayLarge,
                                 ),
@@ -729,18 +595,12 @@ class _ProfilePageState extends State<ProfilePage> {
                                         onSaved: (value) {},
                                         validator: (value) {
                                           if (value == null || value.isEmpty) {
-                                            return localization.currentLocale!
-                                                        .languageCode ==
-                                                    'ar'
-                                                ? AppLocale.ar['waringEmail']
-                                                : AppLocale.en['waringEmail'];
+                                            return AppLocale.get(
+                                                AppLocale.waringEmail);
                                           } else if (!emailRegExp
                                               .hasMatch(value)) {
-                                            return localization.currentLocale!
-                                                        .languageCode ==
-                                                    'ar'
-                                                ? AppLocale.ar['notTrueEmail']
-                                                : AppLocale.en['notTrueEmail'];
+                                            return AppLocale.get(
+                                                AppLocale.notTrueEmail);
                                           }
                                           return null;
                                         },
@@ -750,12 +610,14 @@ class _ProfilePageState extends State<ProfilePage> {
                                         readOnly: isReadOnly,
                                         decoration: InputDecoration(
                                             border: InputBorder.none,
-                                            hintStyle: TextStyle(
-                                                color: isReadOnly
-                                                    ? lightColor
-                                                    :greyColor,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w400),
+                                            hintStyle: Theme.of(context)
+                                                .textTheme
+                                                .displayMedium!
+                                                .copyWith(
+                                                  color: isReadOnly
+                                                      ? greyColor
+                                                      : darkPrimaryColor,
+                                                ),
                                             hintText: state
                                                 .proResModel.data.pro.email),
                                       ),
@@ -769,10 +631,10 @@ class _ProfilePageState extends State<ProfilePage> {
                           Container(
                               height: 70,
                               decoration: BoxDecoration(
-                                  color: darkColor.withOpacity(0.1),
+                                  color: darkPrimaryColor.withOpacity(0.1),
                                   borderRadius: BorderRadius.circular(12)),
                               child: ListTile(
-                                leading: const SizedBox(
+                                leading: SizedBox(
                                   width: 50,
                                   child: Row(
                                     mainAxisAlignment:
@@ -783,18 +645,15 @@ class _ProfilePageState extends State<ProfilePage> {
                                         color: primaryColor,
                                         size: 25,
                                       ),
-                                      VerticalDivider(
-                                        thickness: 1,
-                                        color: darkColor,
-                                      )
+                                      Container(
+                                          width: 2,
+                                          height: 100,
+                                          color: darkPrimaryColor)
                                     ],
                                   ),
                                 ),
                                 title: Text(
-                                  localization.currentLocale!.languageCode ==
-                                          'ar'
-                                      ? AppLocale.ar['phone']
-                                      : AppLocale.en['phone'],
+                                  AppLocale.get(AppLocale.phone),
                                   style:
                                       Theme.of(context).textTheme.displayLarge,
                                 ),
@@ -811,12 +670,14 @@ class _ProfilePageState extends State<ProfilePage> {
                                         readOnly: isReadOnly,
                                         decoration: InputDecoration(
                                             border: InputBorder.none,
-                                            hintStyle: TextStyle(
-                                                color: isReadOnly
-                                                    ? lightColor
-                                                    : greyColor,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w400),
+                                            hintStyle: Theme.of(context)
+                                                .textTheme
+                                                .displayMedium!
+                                                .copyWith(
+                                                  color: isReadOnly
+                                                      ? greyColor
+                                                      : darkPrimaryColor,
+                                                ),
                                             hintText: state
                                                 .proResModel.data.pro.phone),
                                       ),
@@ -868,11 +729,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                           // }
                                         },
                                         child: Text(
-                                          localization.currentLocale!
-                                                      .languageCode ==
-                                                  'ar'
-                                              ? AppLocale.ar['save']
-                                              : AppLocale.en['save'],
+                                          AppLocale.get(AppLocale.save),
                                           style: Theme.of(context)
                                               .textTheme
                                               .displayLarge!

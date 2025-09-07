@@ -1,28 +1,16 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sweet_shop_c/features/product/presentation/cubit/prod_state.dart';
 
-class SizeProdCubit extends Cubit<bool> {
-  SizeProdCubit() : super(false);
+class SizeProdCubit extends Cubit<Map<int, dynamic>> {
+  SizeProdCubit() : super({}); // Initialize with no selection
 
-  bool isSmall = false, isBig = false, isMid = false;
-
-  void toggleSmallChoose() {
-    isSmall = state;
-    emit(!isSmall);
-    isMid = false;
-    isBig = false;
+  void setSelected(int index, dynamic item) {
+    emit({index: item});
   }
 
-  void toggleMidChoose() {
-    isMid = state;
-    emit(!isMid);
-    isSmall = false;
-    isBig = false;
+  dynamic getItem(int index) {
+    return state[index];
   }
 
-  void toggleBigChoose() {
-    isBig = state;
-    emit(!isBig);
-    isMid = false;
-    isSmall = false;
-  }
+
 }

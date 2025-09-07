@@ -7,6 +7,7 @@ import 'package:sweet_shop_c/core/api/endpoints.dart';
 import 'package:sweet_shop_c/core/errors/exceptions.dart';
 import 'package:sweet_shop_c/features/Signin/model/Signin_model.dart';
 import 'package:sweet_shop_c/features/signin/cubit/signin%20cubit/signin_state.dart';
+import 'package:sweet_shop_c/main.dart';
 
 class SigninCubit extends Cubit<SigninState> {
   SigninCubit(this.api) : super(SigninInitial());
@@ -37,10 +38,12 @@ class SigninCubit extends Cubit<SigninState> {
 
         print("response  >>>>>>>>>>>>>>>>>>  $response");
 
-        SharedPreferences sharedPreferences =
-            await SharedPreferences.getInstance();
-
         sharedPreferences.setString("token", response['token']);
+        sharedPreferences.setString("currentUser", response['user']['_id']);
+        sharedPreferences.setString("name", response['user']['name']);
+
+        print(
+            "CURRENT USER IS >>>>>>>>>>>>>>>>>>  ${sharedPreferences.getString("currentUser")} ");
 
         emit(SigninSuccess());
       } else {

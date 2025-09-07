@@ -7,6 +7,9 @@ abstract class Networkinfo {
 class NetworkinfoImpl implements Networkinfo {
   final InternetConnectionChecker netCheck;
 
+
+  
+
   NetworkinfoImpl({required this.netCheck});
 
   @override

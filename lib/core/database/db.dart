@@ -1,8 +1,6 @@
 import 'dart:developer';
-
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:sweet_shop_c/features/cart/model/cart_model.dart';
 
 class DatabaseHelper {
   static Database? _database;
@@ -31,14 +29,32 @@ class DatabaseHelper {
 
   static Future<void> _onCreate(Database db, int version) async {
     await db.execute('''
+
+
     CREATE TABLE cart (
       id_cart INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id text,
       id_pro text,
       name TEXT,
       image text,
       price DOUBLE,
+      size text,
       qun integer default 1
+      )
+    ''');
+
+    await db.execute('''
+    CREATE TABLE curr_order (
+      id_order INTEGER PRIMARY KEY AUTOINCREMENT,
+      n_order text,
+      total_price TEXT,
+      time_left text,
+      time_pre DOUBLE,
+      time_del text,
+      time_fin text
     )
+   
+
     ''');
 
     // await db.execute('''
@@ -98,25 +114,23 @@ class DatabaseHelper {
   }
 
   //insert
-
   static Future<int> addCart(Map<String, dynamic> cart) async {
     final db = await database;
     return await db.insert('cart', cart);
   }
 
   //udapte
-
   static Future<int> updateCart(Map<String, dynamic> cart) async {
     final db = await database;
     return await db.update('cart', cart,
-        where: 'id_cart = ?', whereArgs: [cart['id_cart']]);
+        where: 'id_cart = ? and id_pro = ?',
+        whereArgs: [cart['id_cart'], cart['id_pro']]);
   }
 
   //delelte
-
-  static Future<int> deleteCartById(int id) async {
+  static Future<int> deleteCartById(String id) async {
     final db = await database;
-    return await db.delete('cart', where: 'id_cart = ?', whereArgs: [id]);
+    return await db.delete('cart', where: 'id_pro = ?', whereArgs: [id]);
   }
 
   static Future<int> deleteAllCart() async {
@@ -125,10 +139,9 @@ class DatabaseHelper {
   }
 
   //get
-
-  static Future<List<Map<String, dynamic>>> getCart() async {
+  static Future<List<Map<String, dynamic>>> getCart(String userId) async {
     final db = await database;
-    return await db.query('cart');
+    return await db.query('cart', where: "user_id = ?", whereArgs: [userId]);
   }
 
   // static Future<Map<String, dynamic>?> getProCartByTitle(String title) async {
@@ -142,15 +155,15 @@ class DatabaseHelper {
   //   }
   // }
 
-  static Future<double> getTotalPriceInCart() async {
+  static Future<double> getTotalPriceInCart(String userId) async {
     final db = await database;
 
     String query = '''
                 select sum(c.price * c.qun) as total_price
-                from cart c
+                from cart c where c.user_id = ?
 ''';
 
-    List<Map> res = await db.rawQuery(query);
+    List<Map> res = await db.rawQuery(query, [userId]);
     double? totalPrices = res[0]['total_price'];
 
     if (totalPrices != null) {
@@ -160,15 +173,15 @@ class DatabaseHelper {
     }
   }
 
-  static Future<int> getTotalQunInCart() async {
+  static Future<int> getTotalQunInCart(String userId) async {
     final db = await database;
 
     String query = '''
                 select sum(c.qun) as total_qun
-                from cart c
+                from cart c where c.user_id = ?
 ''';
 
-    List<Map> res = await db.rawQuery(query);
+    List<Map> res = await db.rawQuery(query, [userId]);
     int? totalQun = res[0]['total_qun'];
 
     if (totalQun != null) {
@@ -176,5 +189,17 @@ class DatabaseHelper {
     } else {
       return 0;
     }
+  }
+
+  //insert
+  static Future<int> addOrderDetails(Map<String, dynamic> order) async {
+    final db = await database;
+    return await db.insert('curr_order', order);
+  }
+
+//get
+  static Future<List<Map<String, dynamic>>> getOrderDeatails() async {
+    final db = await database;
+    return await db.query('curr_order');
   }
 }

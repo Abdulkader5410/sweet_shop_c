@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sweet_shop_c/core/error/failure.dart';
@@ -11,8 +13,7 @@ part 'categ_state.dart';
 class CategBloc extends Bloc<CategEvent, CategState> {
   final GetAllCategUC getAllCategUC;
 
-  CategBloc({required this.getAllCategUC})
-      : super(CategInitial()) {
+  CategBloc({required this.getAllCategUC}) : super(CategInitial()) {
     on<CategEvent>((event, emit) async {
       if (event is GetCategEvent) {
         emit(LoadingCategState());
@@ -22,12 +23,11 @@ class CategBloc extends Bloc<CategEvent, CategState> {
           print("FFFFFFFFF      $failure ");
           emit(ErrorCategState(errMsg: _mapFailureType(failure)));
         }, (categs) {
-          print("CCCCCCCCCCC      $categs ");
+          log("CATEG >>>> $categs");
 
           emit(LoadedCategState(categs: categs));
         });
       }
-    
     });
   }
 

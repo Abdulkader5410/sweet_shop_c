@@ -2,13 +2,9 @@ import 'package:dartz/dartz.dart';
 import 'package:sweet_shop_c/core/error/failure.dart';
 import 'package:sweet_shop_c/core/errors/exceptions.dart';
 import 'package:sweet_shop_c/core/network/network_info.dart';
-import 'package:sweet_shop_c/features/category/data/data_source/categ_remote_data_source.dart';
-import 'package:sweet_shop_c/features/category/data/model/categ_model.dart';
-import 'package:sweet_shop_c/features/category/domain/dom_repo/cate_dom_repo.dart';
 import 'package:sweet_shop_c/features/product/data/data_source/prod_remote_data_source.dart';
 import 'package:sweet_shop_c/features/product/data/model/prod_model.dart';
 import 'package:sweet_shop_c/features/product/domain/dom_repo/prod_dom_repo.dart';
-import 'package:sweet_shop_c/features/profile/model/profile_response_model.dart';
 
 class ProdDataRepo extends ProdDomRepo {
   final ProdRemoteDataSource remoteDataSource;

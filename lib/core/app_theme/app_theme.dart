@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-const Color lightPrimaryColor = Color(0xFFCBEEDE);
-const Color primaryColor = Color(0xFF68D3A1);
-const Color darkPrimaryColor = Color(0xFF18221D);
-const Color darkColor = Color(0xFF0F1311);
-const Color white = Color(0xFFFFFFFF);
-const Color lightColor = Color(0xFFEBEBEB);
+const Color lightPrimaryColor = Color.fromARGB(255, 211, 196, 169);
+const Color primaryColor = Color.fromARGB(255, 214, 139, 0);
+const Color darkPrimaryColor = Color.fromARGB(255, 63, 41, 0);
+const Color darkColor = Color.fromARGB(255, 39, 25, 0);
+const Color lightColor = Color.fromARGB(255, 240, 235, 215);
 const Color greyColor = Color(0xFF919191);
 
 enum MyThemes {
@@ -18,99 +17,104 @@ enum MyThemes {
 
 final myThemeData = {
   // light theme
-
   MyThemes.light: ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: primaryColor),
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: primaryColor,
+        brightness: Brightness.light,
+      ),
+      drawerTheme: const DrawerThemeData(
+          backgroundColor: lightColor, surfaceTintColor: lightColor),
 
       //theme of button
       elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(300)),
-        backgroundColor: primaryColor,
-      )),
+              textStyle: const TextStyle(color: lightColor),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
+              backgroundColor: primaryColor,
+              foregroundColor: lightColor)),
       primaryColor: primaryColor,
 
       //theme of text
       textTheme: const TextTheme(
           titleLarge: TextStyle(
-              color: darkColor,
-              fontSize: 30,
+              color: darkPrimaryColor,
+              fontSize: 28,
               fontWeight: FontWeight.w900,
               fontFamily: "vip"),
           titleMedium: TextStyle(
-              color: darkColor,
-              fontSize: 25,
+              color: darkPrimaryColor,
+              fontSize: 23,
               fontWeight: FontWeight.w800,
               fontFamily: "vip"),
           titleSmall: TextStyle(
-              color: darkColor,
-              fontSize: 20,
+              color: darkPrimaryColor,
+              fontSize: 18,
               fontWeight: FontWeight.w700,
               fontFamily: "vip"),
           displayLarge: TextStyle(
-              color: darkColor,
+              color: darkPrimaryColor,
               fontSize: 18,
               fontWeight: FontWeight.w500,
               fontFamily: "vip"),
           displayMedium: TextStyle(
-              color: darkColor,
+              color: darkPrimaryColor,
               fontSize: 16,
               fontWeight: FontWeight.w300,
               fontFamily: "vip"),
           displaySmall: TextStyle(
-              color: darkColor,
+              color: darkPrimaryColor,
               fontSize: 12,
               fontWeight: FontWeight.w200,
               fontFamily: "vip")),
 
       //theme of appbar
-      appBarTheme: const AppBarTheme(backgroundColor: white),
-      brightness: Brightness.light,
-      scaffoldBackgroundColor: white,
+      appBarTheme: const AppBarTheme(backgroundColor: lightColor),
+      scaffoldBackgroundColor: lightColor,
 
       //theme of icon
       iconTheme: const IconThemeData(color: primaryColor),
       navigationBarTheme: const NavigationBarThemeData(
-        
         indicatorColor: primaryColor,
-        shadowColor: darkColor,
+        shadowColor: primaryColor,
         surfaceTintColor: primaryColor,
         backgroundColor: primaryColor,
       ),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        
-        
           unselectedIconTheme: IconThemeData(
-            
             fill: 1,
           ),
           unselectedItemColor: primaryColor,
           elevation: 2,
-          backgroundColor: white),
-      canvasColor: white,
+          backgroundColor: lightColor),
+      canvasColor: lightColor,
 
       //theme of field
       inputDecorationTheme: const InputDecorationTheme(
-          filled: true,
-          fillColor: lightColor,
           errorBorder: OutlineInputBorder(
               borderSide: BorderSide(color: Colors.red),
               borderRadius: BorderRadius.all(Radius.circular(12))),
           enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: lightColor),
+              borderSide: BorderSide(color: greyColor),
               borderRadius: BorderRadius.all(Radius.circular(12))),
           focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: darkColor),
+              borderSide: BorderSide(color: darkPrimaryColor),
               borderRadius: BorderRadius.all(Radius.circular(12)))),
       dividerTheme: const DividerThemeData(color: greyColor, thickness: 1)),
 
   // dark theme
-
   MyThemes.dark: ThemeData(
+    colorScheme: ColorScheme.fromSeed(
+        brightness: Brightness.dark, seedColor: primaryColor),
+
+    drawerTheme: const DrawerThemeData(
+        backgroundColor: darkPrimaryColor, surfaceTintColor: darkPrimaryColor),
+
     //theme of button
     elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(300)),
+      textStyle: const TextStyle(color: lightColor),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       backgroundColor: primaryColor,
     )),
 
@@ -123,23 +127,23 @@ final myThemeData = {
       backgroundColor: darkPrimaryColor,
     ),
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        elevation: 2, backgroundColor: darkPrimaryColor),
+        elevation: 2, backgroundColor: darkColor),
     canvasColor: darkColor,
     //theme of text
     textTheme: const TextTheme(
         titleLarge: TextStyle(
             color: lightColor,
-            fontSize: 30,
+            fontSize: 28,
             fontWeight: FontWeight.w900,
             fontFamily: "vip"),
         titleMedium: TextStyle(
             color: lightColor,
-            fontSize: 25,
+            fontSize: 23,
             fontWeight: FontWeight.w800,
             fontFamily: "vip"),
         titleSmall: TextStyle(
             color: lightColor,
-            fontSize: 20,
+            fontSize: 18,
             fontWeight: FontWeight.w700,
             fontFamily: "vip"),
         displayLarge: TextStyle(
@@ -160,7 +164,6 @@ final myThemeData = {
 
     //theme of appbar
     appBarTheme: const AppBarTheme(backgroundColor: darkColor),
-    brightness: Brightness.dark,
     scaffoldBackgroundColor: darkColor,
 
     //theme of icon
@@ -168,16 +171,18 @@ final myThemeData = {
 
     //theme of field
     inputDecorationTheme: const InputDecorationTheme(
-        filled: true,
-        fillColor: darkPrimaryColor,
+
+        // filled: true,
+        // fillColor: darkColor,
+
         errorBorder: OutlineInputBorder(
             borderSide: BorderSide(color: Colors.red),
             borderRadius: BorderRadius.all(Radius.circular(12))),
         enabledBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: darkPrimaryColor),
+            borderSide: BorderSide(color: lightColor),
             borderRadius: BorderRadius.all(Radius.circular(12))),
         focusedBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: lightColor),
+            borderSide: BorderSide(color: primaryColor),
             borderRadius: BorderRadius.all(Radius.circular(12)))),
     dividerTheme: const DividerThemeData(color: greyColor, thickness: 1),
   ),

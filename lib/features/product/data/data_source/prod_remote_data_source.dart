@@ -1,9 +1,7 @@
 import 'package:sweet_shop_c/core/api/dio_consumer.dart';
 import 'package:sweet_shop_c/core/api/endpoints.dart';
 import 'package:sweet_shop_c/core/exception/server_exception.dart';
-import 'package:sweet_shop_c/features/category/data/model/categ_model.dart';
 import 'package:sweet_shop_c/features/product/data/model/prod_model.dart';
-import 'package:sweet_shop_c/features/profile/model/profile_response_model.dart';
 
 abstract class ProdRemoteDataSource {
   Future<ProdResModel> getAllProByCateg(String id);
